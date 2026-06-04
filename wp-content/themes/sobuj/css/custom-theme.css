@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Mahamud Sabuj & CO — Custom Theme Polish Layer
+   Loaded last, after all theme styles, so it can refine the look.
+   Brand palette:
+     Primary  (orange)  : #EE7125   hover/dark : #D85E18 / #C9530F
+     Secondary(teal)    : #138D9C   dark       : #0F6E7A
+     Charcoal (dark UI) : #252A31
+   Goal: a cleaner, more professional and colorful presentation while
+   keeping the existing layout intact (purely additive enhancements).
+   ========================================================================== */
+
+:root {
+  --brand-primary: #EE7125;
+  --brand-primary-dark: #D85E18;
+  --brand-primary-darker: #C9530F;
+  --brand-secondary: #138D9C;
+  --brand-secondary-dark: #0F6E7A;
+  --brand-charcoal: #252A31;
+  --brand-gradient: linear-gradient(135deg, #EE7125 0%, #F2913F 100%);
+  --brand-gradient-mix: linear-gradient(135deg, #EE7125 0%, #138D9C 130%);
+  --shadow-sm: 0 4px 14px rgba(37, 42, 49, 0.08);
+  --shadow-md: 0 10px 30px rgba(37, 42, 49, 0.12);
+  --shadow-brand: 0 8px 22px rgba(238, 113, 37, 0.32);
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+/* ---- Global smoothing & readability -------------------------------------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+a {
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease),
+              border-color 0.25s var(--ease);
+}
+a:hover,
+a:focus {
+  color: var(--brand-primary);
+}
+
+/* ---- Primary buttons: gradient + depth + lift ---------------------------- */
+.btn {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+              background 0.3s var(--ease), color 0.25s var(--ease),
+              border-color 0.25s var(--ease) !important;
+  letter-spacing: 0.4px;
+}
+.btn-dark.btn-theme-colored2,
+.btn.btn-theme-colored2 {
+  background-image: var(--brand-gradient) !important;
+  background-color: var(--brand-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: var(--shadow-brand);
+}
+.btn-dark.btn-theme-colored2:hover,
+.btn.btn-theme-colored2:hover,
+.btn-dark.btn-theme-colored2:focus,
+.btn.btn-theme-colored2:focus {
+  background-image: linear-gradient(135deg, #138D9C 0%, #17A6B7 100%) !important;
+  background-color: var(--brand-secondary) !important;
+  color: #fff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(19, 141, 156, 0.34);
+}
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* ---- Icon circles & feature icons: gradient fill ------------------------- */
+.icon.icon-circled.bg-theme-colored2,
+.icon-box .icon.bg-theme-colored2,
+.featured-icon.bg-theme-colored2 {
+  background-image: var(--brand-gradient) !important;
+  box-shadow: var(--shadow-brand);
+}
+
+/* ---- Feature / service / icon boxes: card feel + hover lift -------------- */
+.icon-box.hover-effect,
+.icon-box.bg-silver-light,
+.service-block,
+.featured-item {
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  border-radius: 6px;
+}
+.icon-box.hover-effect:hover,
+.icon-box.bg-silver-light:hover,
+.service-block:hover,
+.featured-item:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  background-color: #fff !important;
+}
+
+/* ---- Section titles: refined accent underline ---------------------------- */
+.section-title .title,
+.section-title h2,
+.section-title h3 {
+  position: relative;
+}
+.section-title.text-center .title::after,
+.section-title.text-center h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 16px auto 0;
+  border-radius: 3px;
+  background-image: var(--brand-gradient);
+}
+
+/* ---- Navigation: smoother interactions ----------------------------------- */
+.menuzord .menuzord-menu > li > a {
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.header-nav-wrapper.navbar-scrolltofixed {
+  box-shadow: var(--shadow-sm);
+}
+.menuzord-menu ul.dropdown {
+  box-shadow: var(--shadow-md);
+  border-top: 3px solid var(--brand-primary);
+}
+
+/* ---- Page / inner header banners: keep dark, add brand warmth ------------ */
+.inner-header.divider .title,
+.inner-header.divider h1 {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Funfacts / counters ------------------------------------------------- */
+.funfact {
+  transition: transform 0.3s var(--ease);
+}
+.funfact:hover {
+  transform: translateY(-6px);
+}
+
+/* ---- Footer: dark with a brand accent line ------------------------------- */
+.footer.bg-black-111 {
+  border-top: 4px solid var(--brand-primary);
+}
+.footer a:hover {
+  color: var(--brand-primary);
+}
+
+/* ---- Forms: focus state in brand color ----------------------------------- */
+.form-control:focus,
+.wpcf7-form input:focus,
+.wpcf7-form textarea:focus,
+.wpcf7-form select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(238, 113, 37, 0.15);
+  outline: none;
+}
+
+/* ---- Selection & scrollbar (subtle professional touches) ----------------- */
+::selection {
+  background: var(--brand-primary);
+  color: #fff;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-primary);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary-dark);
+}
+
+/* ---- Images & thumbnails: soft rounding ---------------------------------- */
+.thumb img,
+.team-members img,
+.post .entry-content img {
+  border-radius: 6px;
+}
